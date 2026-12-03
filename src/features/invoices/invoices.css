@@ -27,7 +27,7 @@
 .iv-metric > small svg { width: 13px; height: 13px; color: var(--success); }
 .iv-desk > small svg { color: var(--destructive); }
 .iv-desk-art { margin-top: auto; margin-inline: -13%; height: clamp(85px,7.5vw,140px); background: url('/invoice-desk.webp') center bottom / 100% auto no-repeat; mix-blend-mode: multiply; }
-.dark .iv-desk-art { mix-blend-mode: normal; mask-image: linear-gradient(transparent,var(--ink-base) 35%); }
+:is(.dark, [data-palette="dark-green"]) .iv-desk-art { mix-blend-mode: normal; mask-image: linear-gradient(transparent,var(--ink-base) 35%); }
 .iv-bars { display: flex; align-items: end; justify-content: space-between; gap: 9px; height: clamp(80px,7.9vw,130px); margin-top: auto; padding-bottom: 3px; }
 .iv-bars > div { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; justify-content: flex-end; flex-direction: column; gap: 4px; color: var(--muted-foreground); font-size: .6rem; }
 .iv-bars i { width: min(64%,21px); border-radius: 3px 3px 0 0; background: linear-gradient(var(--brand-light),var(--brand-solid)); }

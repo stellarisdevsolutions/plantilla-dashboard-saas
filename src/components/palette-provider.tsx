@@ -3,18 +3,54 @@
 import * as React from "react";
 import { dashboardConfig } from "@/config/dashboard";
 
-export type Palette = "cobalt" | "orange" | "coral" | "emerald" | "amber" | "zinc" | "indigo" | "violet";
+export type Palette =
+  | "indigo"
+  | "orange"
+  | "blue"
+  | "green"
+  | "red"
+  | "fuchsia"
+  | "burgundy"
+  | "purple"
+  | "dark-green"
+  | "cyan"
+  | "amber"
+  | "noir";
 
-const palettes: { id: Palette; name: string }[] = [
-  { id: "cobalt", name: "Cobalto" },
-  { id: "orange", name: "Naranja" },
-  { id: "coral", name: "Coral" },
-  { id: "indigo", name: "Índigo" },
-  { id: "emerald", name: "Esmeralda" },
-  { id: "violet", name: "Violeta" },
-  { id: "amber", name: "Ámbar" },
-  { id: "zinc", name: "Zinc" },
+export interface PaletteOption {
+  id: Palette;
+  name: string;
+  swatch: string;
+  group: "principales" | "tendencia";
+}
+
+const palettes: PaletteOption[] = [
+  { id: "indigo", name: "Índigo", swatch: "var(--brand-indigo)", group: "principales" },
+  { id: "blue", name: "Azul", swatch: "var(--brand-blue)", group: "principales" },
+  { id: "green", name: "Verde", swatch: "var(--brand-green)", group: "principales" },
+  { id: "orange", name: "Naranja", swatch: "var(--brand-orange)", group: "principales" },
+  { id: "red", name: "Rojo", swatch: "var(--brand-red)", group: "principales" },
+  { id: "fuchsia", name: "Fucsia", swatch: "var(--brand-fuchsia)", group: "principales" },
+  { id: "burgundy", name: "Guindo", swatch: "var(--brand-burgundy)", group: "principales" },
+  { id: "purple", name: "Morado", swatch: "var(--brand-purple)", group: "principales" },
+  {
+    id: "dark-green",
+    name: "Oscuro con verde",
+    swatch: "linear-gradient(135deg, #090e0c 50%, #22c55e 50%)",
+    group: "principales",
+  },
+  { id: "cyan", name: "Turquesa", swatch: "var(--brand-cyan)", group: "tendencia" },
+  { id: "amber", name: "Dorado", swatch: "var(--brand-amber)", group: "tendencia" },
+  { id: "noir", name: "Grafito Noir", swatch: "var(--brand-noir)", group: "tendencia" },
 ];
+
+const legacyPaletteMap: Record<string, Palette> = {
+  cobalt: "blue",
+  emerald: "green",
+  violet: "purple",
+  coral: "red",
+  zinc: "noir",
+};
 
 const storageKey = "dashboard-palette";
 const paletteChange = "dashboard-palette-change";
@@ -32,6 +68,9 @@ const getDefaultPalette = (): Palette => dashboardConfig.defaultPalette;
 
 function getPalette(): Palette {
   const saved = window.localStorage.getItem(storageKey);
+  if (saved && saved in legacyPaletteMap) {
+    return legacyPaletteMap[saved];
+  }
   return palettes.find(({ id }) => id === saved)?.id ?? getDefaultPalette();
 }
 
@@ -43,7 +82,7 @@ function setPalette(palette: Palette) {
 const PaletteContext = React.createContext<{
   palette: Palette;
   setPalette: typeof setPalette;
-  palettes: typeof palettes;
+  palettes: PaletteOption[];
 } | null>(null);
 
 export function PaletteProvider({ children }: { children: React.ReactNode }) {
