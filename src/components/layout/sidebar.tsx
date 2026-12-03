@@ -14,8 +14,11 @@ export function Sidebar({ collapsed = false, onNavigate }: {
   return (
     <aside className="shell-rail" data-collapsed={collapsed}>
       <Link href="/" onClick={onNavigate} aria-label={dashboardConfig.name} className="shell-brand">
-        <span className="shell-mark"><Layers3 size={23} strokeWidth={2.2} aria-hidden /></span>
-        <strong>{dashboardConfig.name}</strong>
+        <span className="shell-mark"><Layers3 size={19} strokeWidth={2.1} aria-hidden /></span>
+        <span className="shell-brand-copy">
+          <strong>{dashboardConfig.name}</strong>
+          <small>SaaS Workspace</small>
+        </span>
       </Link>
       <nav aria-label="Navegación principal" className="shell-modules">
         {navigationGroups.map(group => (
@@ -24,14 +27,14 @@ export function Sidebar({ collapsed = false, onNavigate }: {
             {group.items.map(({ title, href, icon: Icon }) => (
               <Link key={href} href={href} onClick={onNavigate} aria-label={title} title={collapsed ? title : undefined}
                 aria-current={pathname === href ? "page" : undefined}>
-                <Icon size={17} aria-hidden /><span>{title}</span>
+                <Icon size={16} strokeWidth={1.85} aria-hidden /><span>{title}</span>
               </Link>
             ))}
           </div>
         ))}
       </nav>
       <Link href="/components-showcase" onClick={onNavigate} className="shell-kit" aria-label="Abrir kit de interfaz" title={collapsed ? "Kit de interfaz" : undefined}>
-        <Component size={20} aria-hidden /><span>Kit de interfaz</span><ArrowUpRight size={15} aria-hidden />
+        <Component size={17} strokeWidth={1.9} aria-hidden /><span>Kit de interfaz</span><ArrowUpRight size={14} aria-hidden />
       </Link>
     </aside>
   );
